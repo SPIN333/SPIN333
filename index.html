@@ -8,20 +8,21 @@
 <meta name="keywords" content="architectural visualization, archviz, interior rendering, exterior rendering, photorealistic renders, 3D rendering, render enhancement, architectural CGI">
 <meta name="author" content="NVIZ Studio">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://nviz.space/">
+<link rel="canonical" href="https://www.nviz.space/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 
 <!-- Open Graph / Social sharing -->
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://nviz.space/">
+<meta property="og:url" content="https://www.nviz.space/">
 <meta property="og:title" content="NVIZ — Architectural Visualization Studio">
 <meta property="og:description" content="Photorealistic interior and exterior renders for architects, designers, and real estate agencies. Delivered in 4–6 business days.">
-<meta property="og:image" content="https://nviz.space/img12.webp">
+<meta property="og:image" content="https://www.nviz.space/img12.webp">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="NVIZ — Architectural Visualization Studio">
 <meta name="twitter:description" content="Photorealistic interior and exterior renders for architects, designers, and real estate agencies.">
-<meta name="twitter:image" content="https://nviz.space/img12.webp">
+<meta name="twitter:image" content="https://www.nviz.space/img12.webp">
 
 <!-- Schema.org structured data -->
 <script type="application/ld+json">
@@ -29,7 +30,7 @@
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   "name": "NVIZ Studio",
-  "url": "https://nviz.space",
+  "url": "https://www.nviz.space/",
   "email": "info@nviz.space",
   "description": "Architectural visualization studio producing photorealistic interior and exterior renders for architects, interior designers, and real estate agencies.",
   "serviceType": ["Architectural Visualization", "3D Rendering", "Interior Rendering", "Exterior Rendering", "Render Enhancement"],
@@ -101,6 +102,31 @@
   }
 
   nav a:hover { color: var(--off-white); }
+
+  .nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    cursor: pointer;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .nav-toggle span {
+    display: block;
+    width: 22px;
+    height: 1px;
+    background: var(--off-white);
+    transition: transform 0.3s, opacity 0.3s;
+  }
+
+  nav.open .nav-toggle span:nth-child(1) { transform: translateY(3.5px) rotate(45deg); }
+  nav.open .nav-toggle span:nth-child(2) { transform: translateY(-3.5px) rotate(-45deg); }
 
   /* HERO */
   .hero {
@@ -306,6 +332,7 @@
   }
 
   .service-card:hover { border-color: var(--accent); }
+  .service-card-wide { grid-column: span 2; }
 
   .service-num {
     font-family: 'Cormorant Garamond', serif;
@@ -496,87 +523,6 @@
   }
 
   .portfolio-item:hover .portfolio-overlay { opacity: 1; }
-
-  /* LIGHTBOX */
-  .lightbox {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-    background: rgba(8,8,8,0.96);
-    align-items: center;
-    justify-content: center;
-    cursor: zoom-out;
-  }
-
-  .lightbox.active { display: flex; }
-
-  .lightbox-img {
-    max-width: 92vw;
-    max-height: 90vh;
-    object-fit: contain;
-    display: block;
-    cursor: default;
-    animation: lbFadeIn 0.25s ease;
-  }
-
-  @keyframes lbFadeIn {
-    from { opacity: 0; transform: scale(0.97); }
-    to   { opacity: 1; transform: scale(1); }
-  }
-
-  .lightbox-close {
-    position: fixed;
-    top: 1.5rem;
-    right: 1.5rem;
-    width: 40px;
-    height: 40px;
-    border: 1px solid rgba(150,144,136,0.3);
-    background: none;
-    color: var(--warm-gray);
-    font-size: 1.2rem;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: border-color 0.2s, color 0.2s;
-    z-index: 1001;
-  }
-
-  .lightbox-close:hover { border-color: var(--accent); color: var(--off-white); }
-
-  .lightbox-arrow {
-    position: fixed;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 44px;
-    height: 44px;
-    border: 1px solid rgba(150,144,136,0.3);
-    background: none;
-    color: var(--warm-gray);
-    font-size: 1rem;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: border-color 0.2s, color 0.2s;
-    z-index: 1001;
-  }
-
-  .lightbox-arrow:hover { border-color: var(--accent); color: var(--off-white); }
-  .lightbox-arrow.prev { left: 1.5rem; }
-  .lightbox-arrow.next { right: 1.5rem; }
-
-  .lightbox-counter {
-    position: fixed;
-    bottom: 1.5rem;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 0.7rem;
-    letter-spacing: 0.2em;
-    color: var(--warm-gray);
-    z-index: 1001;
-  }
 
   .portfolio-meta { }
   .portfolio-meta span {
@@ -948,6 +894,12 @@
     display: block;
     cursor: default;
     transition: opacity 0.2s;
+    animation: lbFadeIn 0.25s ease;
+  }
+
+  @keyframes lbFadeIn {
+    from { opacity: 0; transform: scale(0.97); }
+    to   { opacity: 1; transform: scale(1); }
   }
 
   .lightbox-close {
@@ -1141,6 +1093,21 @@
   @media (max-width: 900px) {
     nav { padding: 1.2rem 1.5rem; }
     nav ul { display: none; }
+    .nav-toggle { display: flex; }
+    nav.open { background: rgba(14,14,14,0.98); }
+    nav.open ul {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: rgba(14,14,14,0.98);
+      border-bottom: 1px solid var(--border);
+      padding: 0.5rem 1.5rem 1.5rem;
+    }
+    nav.open ul a { display: block; padding: 0.9rem 0; font-size: 0.8rem; }
 
     .hero { grid-template-columns: 1fr; }
     .hero-right { display: none; }
@@ -1148,6 +1115,7 @@
 
     .services { grid-template-columns: 1fr; gap: 2rem; padding: 4rem 1.5rem; }
     .services-grid { grid-template-columns: 1fr; }
+    .service-card-wide { grid-column: auto; }
 
     .portfolio { padding: 4rem 1.5rem; }
     .portfolio-grid { grid-template-columns: repeat(6, 1fr); }
@@ -1177,9 +1145,10 @@
 <body>
 
 <!-- NAV -->
-<nav>
+<nav id="siteNav">
   <a href="#" class="logo">nviz<span>.</span>space</a>
-  <ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu"><span></span><span></span></button>
+  <ul id="navMenu">
     <li><a href="#portfolio">Work</a></li>
     <li><a href="#services">Services</a></li>
     <li><a href="#pricing">Pricing</a></li>
@@ -1205,10 +1174,10 @@
       </div>
       <div class="hero-bottom-row">
         <div class="hero-img">
-          <img src="img13.webp" style="width:100%;height:100%;object-fit:cover;display:block;">
+          <img src="img13.webp" style="width:100%;height:100%;object-fit:cover;display:block;" alt="Photorealistic architectural render by NVIZ Studio">
         </div>
         <div class="hero-img">
-          <img src="img6.webp" style="width:100%;height:100%;object-fit:cover;display:block;">
+          <img src="img6.webp" style="width:100%;height:100%;object-fit:cover;display:block;" alt="Photorealistic architectural render by NVIZ Studio">
         </div>
       </div>
     </div>
@@ -1249,7 +1218,7 @@
       <h3 class="service-title">Material & Object Variations</h3>
       <p class="service-desc">Swap finishes, textures, and furniture across the same scene. Show multiple options in one presentation without rebuilding the scene from scratch.</p>
     </div>
-    <div class="service-card" style="grid-column: span 2;">
+    <div class="service-card service-card-wide">
       <div class="service-num">03</div>
       <h3 class="service-title">Render Enhancement</h3>
       <p class="service-desc">Already have a 3D render that looks flat or unconvincing? We take existing renders and transform them into photorealistic images. Better lighting, richer materials, cinematic depth — no re-modeling required.</p>
@@ -1268,24 +1237,24 @@
   </div>
 
   <div class="portfolio-grid" id="portfolioGrid">
-    <div class="portfolio-item"><img src="img1.webp" class="portfolio-img" alt="Architectural visualization render by NVIZ Studio"><div class="portfolio-overlay"></div></div>
-    <div class="portfolio-item"><img src="img2.webp" class="portfolio-img" alt="Photorealistic architectural render by NVIZ Studio"><div class="portfolio-overlay"></div></div>
-    <div class="portfolio-item"><img src="img3.webp" class="portfolio-img" alt="Photorealistic architectural render by NVIZ Studio"><div class="portfolio-overlay"></div></div>
-    <div class="portfolio-item"><img src="img4.webp" class="portfolio-img" alt="Photorealistic architectural render by NVIZ Studio"><div class="portfolio-overlay"></div></div>
-    <div class="portfolio-item"><img src="img5.webp" class="portfolio-img" alt="Photorealistic architectural render by NVIZ Studio"><div class="portfolio-overlay"></div></div>
-    <div class="portfolio-item"><img src="img6.webp" class="portfolio-img" alt="Photorealistic architectural render by NVIZ Studio"><div class="portfolio-overlay"></div></div>
-    <div class="portfolio-item"><img src="img7.webp" class="portfolio-img" alt="Photorealistic architectural render by NVIZ Studio"><div class="portfolio-overlay"></div></div>
-    <div class="portfolio-item"><img src="img8.webp" class="portfolio-img" alt="Photorealistic architectural render by NVIZ Studio"><div class="portfolio-overlay"></div></div>
-    <div class="portfolio-item"><img src="img9.webp" class="portfolio-img" alt="Photorealistic architectural render by NVIZ Studio"><div class="portfolio-overlay"></div></div>
-    <div class="portfolio-item"><img src="img10.webp" class="portfolio-img" alt="Photorealistic architectural render by NVIZ Studio"><div class="portfolio-overlay"></div></div>
-    <div class="portfolio-item"><img src="img11.webp" class="portfolio-img" alt="Photorealistic architectural render by NVIZ Studio"><div class="portfolio-overlay"></div></div>
-    <div class="portfolio-item"><img src="img12.webp" class="portfolio-img" alt="Photorealistic architectural render by NVIZ Studio"><div class="portfolio-overlay"></div></div>
-    <div class="portfolio-item portfolio-hidden"><img src="img13.webp" class="portfolio-img" alt="Photorealistic architectural render by NVIZ Studio"><div class="portfolio-overlay"></div></div>
-    <div class="portfolio-item portfolio-hidden"><img src="img14.webp" class="portfolio-img" alt="Photorealistic architectural render by NVIZ Studio"><div class="portfolio-overlay"></div></div>
-    <div class="portfolio-item portfolio-hidden"><img src="img15.webp" class="portfolio-img" alt="Photorealistic architectural render by NVIZ Studio"><div class="portfolio-overlay"></div></div>
-    <div class="portfolio-item portfolio-hidden"><img src="img16.webp" class="portfolio-img" alt="Photorealistic architectural render by NVIZ Studio"><div class="portfolio-overlay"></div></div>
-    <div class="portfolio-item portfolio-hidden"><img src="img17.webp" class="portfolio-img" alt="Photorealistic architectural render by NVIZ Studio"><div class="portfolio-overlay"></div></div>
-    <div class="portfolio-item portfolio-hidden"><img src="img18.webp" class="portfolio-img" alt="Photorealistic architectural render by NVIZ Studio"><div class="portfolio-overlay"></div></div>
+    <div class="portfolio-item"><img src="img1.webp" class="portfolio-img" loading="lazy" alt="Architectural visualization render by NVIZ Studio"><div class="portfolio-overlay"></div></div>
+    <div class="portfolio-item"><img src="img2.webp" class="portfolio-img" loading="lazy" alt="Photorealistic architectural render by NVIZ Studio"><div class="portfolio-overlay"></div></div>
+    <div class="portfolio-item"><img src="img3.webp" class="portfolio-img" loading="lazy" alt="Photorealistic architectural render by NVIZ Studio"><div class="portfolio-overlay"></div></div>
+    <div class="portfolio-item"><img src="img4.webp" class="portfolio-img" loading="lazy" alt="Photorealistic architectural render by NVIZ Studio"><div class="portfolio-overlay"></div></div>
+    <div class="portfolio-item"><img src="img5.webp" class="portfolio-img" loading="lazy" alt="Photorealistic architectural render by NVIZ Studio"><div class="portfolio-overlay"></div></div>
+    <div class="portfolio-item"><img src="img6.webp" class="portfolio-img" loading="lazy" alt="Photorealistic architectural render by NVIZ Studio"><div class="portfolio-overlay"></div></div>
+    <div class="portfolio-item"><img src="img7.webp" class="portfolio-img" loading="lazy" alt="Photorealistic architectural render by NVIZ Studio"><div class="portfolio-overlay"></div></div>
+    <div class="portfolio-item"><img src="img8.webp" class="portfolio-img" loading="lazy" alt="Photorealistic architectural render by NVIZ Studio"><div class="portfolio-overlay"></div></div>
+    <div class="portfolio-item"><img src="img9.webp" class="portfolio-img" loading="lazy" alt="Photorealistic architectural render by NVIZ Studio"><div class="portfolio-overlay"></div></div>
+    <div class="portfolio-item"><img src="img10.webp" class="portfolio-img" loading="lazy" alt="Photorealistic architectural render by NVIZ Studio"><div class="portfolio-overlay"></div></div>
+    <div class="portfolio-item"><img src="img11.webp" class="portfolio-img" loading="lazy" alt="Photorealistic architectural render by NVIZ Studio"><div class="portfolio-overlay"></div></div>
+    <div class="portfolio-item"><img src="img12.webp" class="portfolio-img" loading="lazy" alt="Photorealistic architectural render by NVIZ Studio"><div class="portfolio-overlay"></div></div>
+    <div class="portfolio-item portfolio-hidden"><img src="img13.webp" class="portfolio-img" loading="lazy" alt="Photorealistic architectural render by NVIZ Studio"><div class="portfolio-overlay"></div></div>
+    <div class="portfolio-item portfolio-hidden"><img src="img14.webp" class="portfolio-img" loading="lazy" alt="Photorealistic architectural render by NVIZ Studio"><div class="portfolio-overlay"></div></div>
+    <div class="portfolio-item portfolio-hidden"><img src="img15.webp" class="portfolio-img" loading="lazy" alt="Photorealistic architectural render by NVIZ Studio"><div class="portfolio-overlay"></div></div>
+    <div class="portfolio-item portfolio-hidden"><img src="img16.webp" class="portfolio-img" loading="lazy" alt="Photorealistic architectural render by NVIZ Studio"><div class="portfolio-overlay"></div></div>
+    <div class="portfolio-item portfolio-hidden"><img src="img17.webp" class="portfolio-img" loading="lazy" alt="Photorealistic architectural render by NVIZ Studio"><div class="portfolio-overlay"></div></div>
+    <div class="portfolio-item portfolio-hidden"><img src="img18.webp" class="portfolio-img" loading="lazy" alt="Photorealistic architectural render by NVIZ Studio"><div class="portfolio-overlay"></div></div>
   </div>
 
   <div style="text-align:center; margin-top:3rem;">
@@ -1300,7 +1269,7 @@
       <p class="section-label" style="margin-bottom:0.75rem;">How it works</p>
       <h2 class="section-title">Simple.<br>Fast.<br>Photorealistic.</h2>
     </div>
-    <p class="process-desc">Most projects delivered within 3–5 days. Material and furniture variations can be turned around faster. No complex briefing forms — just send us your plans and references.</p>
+    <p class="process-desc">Most projects delivered within 4–6 business days. Material and furniture variations can be turned around faster. No complex briefing forms — just send us your plans and references.</p>
   </div>
   <div class="process-steps">
     <div class="process-step">
@@ -1342,10 +1311,10 @@
 
   <div class="ba-slider-wrap" id="baSlider">
     <div class="ba-after">
-      <img src="after.webp" style="width:100%;height:100%;object-fit:cover;display:block;">
+      <img src="after.webp" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" alt="After: the same scene enhanced into a photorealistic image">
     </div>
     <div class="ba-before" id="baBefore">
-      <img src="before.webp" style="width:100%;height:100%;object-fit:cover;display:block;">
+      <img src="before.webp" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" alt="Before: original 3D render">
     </div>
     <div class="ba-divider" id="baDivider">
       <div class="ba-handle">
@@ -1372,10 +1341,10 @@
 
   <div class="ba-slider-wrap" id="baSlider2">
     <div class="ba-after">
-      <img src="editafter.jpg" style="width:100%;height:100%;object-fit:cover;display:block;">
+      <img src="editafter.jpg" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" alt="After: the scene with edited materials and objects">
     </div>
     <div class="ba-before" id="baBefore2">
-      <img src="editbefore.jpg" style="width:100%;height:100%;object-fit:cover;display:block;">
+      <img src="editbefore.jpg" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" alt="Before: the original scene before editing">
     </div>
     <div class="ba-divider" id="baDivider2">
       <div class="ba-handle">
@@ -1530,15 +1499,26 @@
 </div>
 
 <script>
+(function() {
+  const nav = document.getElementById('siteNav');
+  const toggle = document.getElementById('navToggle');
+  function setOpen(open) {
+    nav.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  toggle.addEventListener('click', function() { setOpen(!nav.classList.contains('open')); });
+  document.querySelectorAll('#navMenu a').forEach(function(a) {
+    a.addEventListener('click', function() { setOpen(false); });
+  });
+})();
+
 function loadMore() {
-  const hidden = document.querySelectorAll('.portfolio-hidden');
-  hidden.forEach(function(el) { el.style.display = 'block'; el.classList.remove('portfolio-hidden'); });
+  document.querySelectorAll('.portfolio-hidden').forEach(function(el) { el.classList.remove('portfolio-hidden'); });
   document.getElementById('loadMoreBtn').style.display = 'none';
-  initLightbox();
 }
 
-(function initLightbox() {
-  window.initLightbox = initLightbox;
+(function() {
   const lightbox = document.getElementById('lightbox');
   const lbImg = document.getElementById('lightboxImg');
   const lbCounter = document.getElementById('lightboxCounter');
@@ -1546,12 +1526,12 @@ function loadMore() {
   let current = 0;
 
   function getImages() {
-    return Array.from(document.querySelectorAll('.portfolio-item:not([style*="display: none"]) .portfolio-img'));
+    return Array.from(document.querySelectorAll('.portfolio-item:not(.portfolio-hidden) .portfolio-img'));
   }
 
-  function open(index) {
+  function open(img) {
     images = getImages();
-    current = index;
+    current = Math.max(images.indexOf(img), 0);
     lbImg.src = images[current].src;
     lbCounter.textContent = (current + 1) + ' / ' + images.length;
     lightbox.classList.add('active');
@@ -1575,8 +1555,8 @@ function loadMore() {
     lbCounter.textContent = (current + 1) + ' / ' + images.length;
   }
 
-  document.querySelectorAll('.portfolio-item').forEach(function(item, i) {
-    item.addEventListener('click', function() { open(i); });
+  document.querySelectorAll('.portfolio-item').forEach(function(item) {
+    item.addEventListener('click', function() { open(item.querySelector('.portfolio-img')); });
   });
 
   document.getElementById('lightboxClose').addEventListener('click', close);
