@@ -83,17 +83,9 @@
     background: linear-gradient(to bottom, rgba(14,14,14,0.95) 0%, rgba(14,14,14,0) 100%);
   }
 
-  .logo {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.3rem;
-    font-weight: 300;
-    letter-spacing: 0.2em;
-    color: var(--off-white);
-    text-decoration: none;
-    text-transform: uppercase;
-  }
-
-  .logo span { color: var(--accent); }
+  .logo { color: var(--off-white); }
+  .logo svg { display: block; width: auto; height: 42px; fill: currentColor; }
+  .logo .dot { fill: var(--accent); }
 
   nav ul {
     list-style: none;
@@ -1156,7 +1148,7 @@
 
 <!-- NAV -->
 <nav id="siteNav">
-  <a href="#" class="logo">nviz<span>.</span>space</a>
+  <a href="#" class="logo" aria-label="nviz.space"><svg viewBox="0 0 1938 698" aria-hidden="true"><path fill-rule="evenodd" d="M492.1 474.9L492.0 521.5L860.1 698.4L860.1 604.0L538.2 491.1L860.2 94.3L860.1 0.0L492.0 176.9L492.0 223.5L761.9 128.8ZM180.1 611.9L218.8 593.3L218.8 240.7L298.0 555.2L338.1 536.0L417.1 200.4L380.0 182.6L318.5 462.0L224.8 108.0L180.0 86.5L180.0 511.6L61.4 29.5L0.0 0.0L0.0 698.4L61.4 668.9L61.4 208.6ZM430.0 326.4L430.0 491.8L463.1 507.7L463.1 323.8ZM1012 214L1152 214L1132 247L1045 247L1045 327L1152 351L1152 484L1012 484L1032 451L1119 451L1119 378L1012 354ZM1214 214L1354 214L1354 355L1247 380L1247 484L1214 484ZM1247 247L1247 345L1321 327L1321 247ZM1452 214L1488 214L1558 484L1522 484L1470 282L1418 484L1382 484ZM1602 214L1742 214L1722 247L1635 247L1635 451L1722 451L1742 484L1602 484ZM1804 214L1938 214L1918 247L1837 247L1837 333L1918 333L1898 366L1837 366L1837 451L1918 451L1938 484L1804 484Z"/><path class="dot" d="M930 446L968 446L968 484L930 484Z"/></svg></a>
   <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu"><span></span><span></span></button>
   <ul id="navMenu">
     <li><a href="#portfolio">Work</a></li>
