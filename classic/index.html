@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Rendering Services for Architects &amp; Real Estate | nviz.space</title>
+<meta name="description" content="Photorealistic 3D rendering services for architects, interior designers and real estate. Interior and exterior renders from $249, delivered in 4–6 days.">
+<meta name="keywords" content="architectural visualization, archviz, interior rendering, exterior rendering, photorealistic renders, 3D rendering, render enhancement, architectural CGI">
+<meta name="author" content="nviz.space">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.nviz.space/classic/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<!-- Open Graph / Social sharing -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.nviz.space/classic/">
+<meta property="og:site_name" content="nviz.space">
+<meta property="og:title" content="nviz.space — Architectural Visualization &amp; 3D Rendering Studio">
+<meta property="og:description" content="Photorealistic interior and exterior renders for architects, designers, and real estate agencies. Delivered in 4–6 business days.">
+<meta property="og:image" content="https://www.nviz.space/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cantilevered modern villa render with infinity pool against mountains at dusk">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="nviz.space — Architectural Visualization &amp; 3D Rendering Studio">
+<meta name="twitter:description" content="Photorealistic interior and exterior renders for architects, designers, and real estate agencies.">
+<meta name="twitter:image" content="https://www.nviz.space/og-image.jpg">
+
+<!-- Schema.org structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "nviz.space",
+  "url": "https://www.nviz.space/",
+  "email": "info@nviz.space",
+  "logo": "https://www.nviz.space/apple-touch-icon.png",
+  "image": "https://www.nviz.space/og-image.jpg",
+  "description": "Remote architectural visualization studio producing photorealistic interior and exterior renders for architects, interior designers, and real estate agencies worldwide.",
+  "serviceType": ["Architectural Visualization", "3D Rendering", "Interior Rendering", "Exterior Rendering", "Render Enhancement"],
+  "areaServed": "Worldwide",
+  "priceRange": "$$"
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --ink: #0e0e0e;
+    --off-white: #f5f2ed;
+    --warm-gray: #9a9690;
+    --accent: #c8a96e;
+    --accent-light: #e8dcc8;
+    --border: rgba(150,144,136,0.2);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--ink);
+    color: var(--off-white);
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 3rem;
+    background: linear-gradient(to bottom, rgba(14,14,14,0.95) 0%, rgba(14,14,14,0) 100%);
+  }
+
+  .logo { color: var(--off-white); }
+  .logo svg { display: block; width: auto; height: 42px; fill: currentColor; }
+  .logo .dot { fill: var(--accent); }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+  }
+
+  nav a {
+    color: var(--warm-gray);
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  nav a:hover { color: var(--off-white); }
+
+  .nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    cursor: pointer;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .nav-toggle span {
+    display: block;
+    width: 22px;
+    height: 1px;
+    background: var(--off-white);
+    transition: transform 0.3s, opacity 0.3s;
+  }
+
+  nav.open .nav-toggle span:nth-child(1) { transform: translateY(3.5px) rotate(45deg); }
+  nav.open .nav-toggle span:nth-child(2) { transform: translateY(-3.5px) rotate(-45deg); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 3rem 6rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-weight: 400;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    margin-bottom: 2rem;
+    color: var(--off-white);
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-desc {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: var(--warm-gray);
+    max-width: 380px;
+    margin-bottom: 3rem;
+  }
+
+  .cta-row {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    padding: 0.85rem 2rem;
+    background: var(--accent);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: background 0.3s, transform 0.2s;
+  }
+
+  .btn-primary:hover { background: var(--accent-light); transform: translateY(-1px); }
+
+  .btn-ghost {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 2px;
+    transition: color 0.3s, border-color 0.3s;
+  }
+
+  .btn-ghost:hover { color: var(--off-white); border-color: var(--warm-gray); }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-image-grid {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-rows: 60% 40%;
+    gap: 3px;
+  }
+
+  .hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    background: #1a1816;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-img-placeholder {
+    width: 100%;
+    height: 100%;
+    background: #1a1816;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 0.5rem;
+    color: #3a3836;
+  }
+
+  .hero-img-placeholder .ph-icon {
+    width: 40px;
+    height: 40px;
+    border: 1px solid #3a3836;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+  }
+
+  .hero-img-placeholder p {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .hero-bottom-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+    height: 100%;
+  }
+
+  /* MARQUEE */
+  .marquee-wrap {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+    padding: 1rem 0;
+    background: rgba(200,169,110,0.03);
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 3rem;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+  }
+
+  .marquee-track span {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+  }
+
+  .marquee-track .dot {
+    color: var(--accent);
+    letter-spacing: 0;
+  }
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* SERVICES */
+  .services {
+    padding: 7rem 3rem;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 4rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    padding-top: 0.4rem;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .service-card {
+    padding: 2rem;
+    border: 1px solid var(--border);
+    transition: border-color 0.3s;
+    cursor: default;
+  }
+
+  .service-card:hover { border-color: var(--accent); }
+  .service-card-wide { grid-column: span 2; }
+
+  .service-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--accent);
+    opacity: 0.4;
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .service-title {
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    color: var(--off-white);
+  }
+
+  .service-desc {
+    font-size: 0.82rem;
+    line-height: 1.7;
+    color: var(--warm-gray);
+  }
+
+  /* PORTFOLIO */
+  .portfolio {
+    padding: 7rem 3rem;
+  }
+
+  .portfolio-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3rem;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--off-white);
+  }
+
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 3px;
+  }
+
+  .portfolio-item {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    background: #1a1816;
+  }
+
+  .portfolio-item img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  /* Give each cell an explicit aspect ratio via padding-top trick */
+  .portfolio-item::before {
+    content: '';
+    display: block;
+  }
+
+  /* Row 1 — 1 wide + 2 portrait */
+  .portfolio-item:nth-child(1)  { grid-column: span 6; }
+  .portfolio-item:nth-child(1)::before { padding-top: 62%; }
+  .portfolio-item:nth-child(2)  { grid-column: span 3; }
+  .portfolio-item:nth-child(2)::before { padding-top: 125%; }
+  .portfolio-item:nth-child(3)  { grid-column: span 3; }
+  .portfolio-item:nth-child(3)::before { padding-top: 125%; }
+
+  /* Row 2 — 3 equal squares */
+  .portfolio-item:nth-child(4)  { grid-column: span 4; }
+  .portfolio-item:nth-child(4)::before { padding-top: 75%; }
+  .portfolio-item:nth-child(5)  { grid-column: span 4; }
+  .portfolio-item:nth-child(5)::before { padding-top: 75%; }
+  .portfolio-item:nth-child(6)  { grid-column: span 4; }
+  .portfolio-item:nth-child(6)::before { padding-top: 75%; }
+
+  /* Row 3 — 2 portrait + 1 wide */
+  .portfolio-item:nth-child(7)  { grid-column: span 3; }
+  .portfolio-item:nth-child(7)::before { padding-top: 120%; }
+  .portfolio-item:nth-child(8)  { grid-column: span 3; }
+  .portfolio-item:nth-child(8)::before { padding-top: 120%; }
+  .portfolio-item:nth-child(9)  { grid-column: span 6; }
+  .portfolio-item:nth-child(9)::before { padding-top: 60%; }
+
+  /* Row 4 — wide + 2 small */
+  .portfolio-item:nth-child(10) { grid-column: span 8; }
+  .portfolio-item:nth-child(10)::before { padding-top: 50%; }
+  .portfolio-item:nth-child(11) { grid-column: span 4; }
+  .portfolio-item:nth-child(11)::before { padding-top: 50%; }
+  .portfolio-item:nth-child(12) { grid-column: span 12; }
+  .portfolio-item:nth-child(12)::before { padding-top: 33%; }
+
+  /* Hidden row 5 — varied */
+  .portfolio-item:nth-child(13) { grid-column: span 4; }
+  .portfolio-item:nth-child(13)::before { padding-top: 75%; }
+  .portfolio-item:nth-child(14) { grid-column: span 4; }
+  .portfolio-item:nth-child(14)::before { padding-top: 75%; }
+  .portfolio-item:nth-child(15) { grid-column: span 4; }
+  .portfolio-item:nth-child(15)::before { padding-top: 75%; }
+  .portfolio-item:nth-child(16) { grid-column: span 6; }
+  .portfolio-item:nth-child(16)::before { padding-top: 62%; }
+  .portfolio-item:nth-child(17) { grid-column: span 3; }
+  .portfolio-item:nth-child(17)::before { padding-top: 120%; }
+  .portfolio-item:nth-child(18) { grid-column: span 3; }
+  .portfolio-item:nth-child(18)::before { padding-top: 120%; }
+
+  .portfolio-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .portfolio-img-placeholder {
+    width: 100%;
+    height: 100%;
+    min-height: inherit;
+    background: linear-gradient(135deg, #1a1816 0%, #222018 50%, #1a1816 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 0.75rem;
+    color: #3a3836;
+    position: relative;
+  }
+
+  .portfolio-img-placeholder::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 60px,
+      rgba(200,169,110,0.02) 60px,
+      rgba(200,169,110,0.02) 61px
+    );
+  }
+
+  .ph-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #4a4844;
+    z-index: 1;
+  }
+
+  .ph-icon-lg {
+    width: 48px;
+    height: 48px;
+    border: 1px solid #2a2826;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+  }
+
+  .portfolio-item:hover .portfolio-img { transform: scale(1.04); }
+
+  .portfolio-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(14,14,14,0.85) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.4s;
+    display: flex;
+    align-items: flex-end;
+    padding: 1.5rem;
+  }
+
+  .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+
+  .portfolio-meta { }
+  .portfolio-meta span {
+    display: block;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.3rem;
+  }
+  .portfolio-meta h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 1.2rem;
+    color: var(--off-white);
+  }
+
+  /* PROCESS */
+  .process {
+    padding: 7rem 3rem;
+    background: #0a0a0a;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .process-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-bottom: 5rem;
+  }
+
+  .process-desc {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: var(--warm-gray);
+    align-self: end;
+  }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    position: relative;
+  }
+
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 1.25rem;
+    left: calc(12.5% + 1rem);
+    right: calc(12.5% + 1rem);
+    height: 1px;
+    background: var(--border);
+  }
+
+  .process-step {
+    padding: 0 1.5rem 0 0;
+    position: relative;
+  }
+
+  .step-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+  }
+
+  .step-title {
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    color: var(--off-white);
+  }
+
+  .step-desc {
+    font-size: 0.78rem;
+    line-height: 1.7;
+    color: var(--warm-gray);
+  }
+
+  /* STATS */
+  .stats {
+    padding: 5rem 3rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stat {
+    padding: 2rem 3rem 2rem 0;
+    border-right: 1px solid var(--border);
+  }
+
+  .stat:last-child { border-right: none; padding-left: 3rem; padding-right: 0; }
+  .stat:not(:first-child) { padding-left: 3rem; }
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: var(--off-white);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .stat-num span { color: var(--accent); font-size: 2rem; }
+
+  .stat-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+  }
+
+  /* PRICING */
+  .pricing {
+    padding: 7rem 3rem;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .pricing-header { margin-bottom: 3rem; }
+
+  .pricing-desc {
+    font-size: 0.88rem;
+    line-height: 1.8;
+    color: var(--warm-gray);
+    margin-top: 1rem;
+  }
+
+  .price-table-wrap { overflow-x: auto; }
+
+  .price-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+  }
+
+  .price-table thead tr {
+    border-bottom: 1px solid var(--accent);
+  }
+
+  .price-table th {
+    text-align: left;
+    padding: 0 1rem 1rem 0;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+    font-weight: 400;
+  }
+
+  .price-table td {
+    padding: 1rem 1rem 1rem 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--warm-gray);
+    vertical-align: top;
+  }
+
+  .price-table td:first-child {
+    color: var(--off-white);
+    font-weight: 400;
+    white-space: nowrap;
+    padding-right: 2rem;
+  }
+
+  .price-table td:last-child {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 300;
+    color: var(--accent);
+    white-space: nowrap;
+    text-align: right;
+  }
+
+  .price-table-note td {
+    color: var(--warm-gray);
+    opacity: 0.6;
+  }
+
+  .price-note {
+    margin-top: 2rem;
+    font-size: 0.78rem;
+    line-height: 1.8;
+    color: var(--warm-gray);
+    max-width: 600px;
+  }
+
+  @media (max-width: 900px) {
+    .pricing { padding: 4rem 1.5rem; }
+    .price-table td:first-child { white-space: normal; }
+  }
+
+  /* CONTACT */
+  .contact {
+    padding: 7rem 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+  }
+
+  .contact-left h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-left p {
+    font-size: 0.88rem;
+    line-height: 1.8;
+    color: var(--warm-gray);
+    max-width: 400px;
+  }
+
+  .contact-detail {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+    font-size: 0.82rem;
+    color: var(--warm-gray);
+  }
+
+  .contact-detail strong {
+    color: var(--off-white);
+    font-weight: 400;
+    letter-spacing: 0.05em;
+  }
+
+  .contact-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2.5rem;
+  }
+
+  .mailto-btn {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 2rem;
+    border: 1px solid var(--border);
+    text-decoration: none;
+    transition: border-color 0.3s, background 0.3s;
+  }
+
+  .mailto-btn:hover {
+    border-color: var(--accent);
+    background: rgba(200,169,110,0.04);
+  }
+
+  .mailto-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+    display: block;
+    margin-bottom: 0.4rem;
+  }
+
+  .mailto-address {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 300;
+    color: var(--off-white);
+    display: block;
+  }
+
+  .mailto-btn svg { margin-left: auto; color: var(--accent); }
+
+  .hint-title {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+    margin-bottom: 1rem;
+  }
+
+  .hint-list { list-style: none; }
+
+  .hint-list li {
+    font-size: 0.82rem;
+    color: var(--warm-gray);
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hint-list li::before {
+    content: '';
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 900px) {
+    .contact { grid-template-columns: 1fr; gap: 3rem; padding: 4rem 1.5rem; }
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer p {
+    font-size: 0.72rem;
+    color: var(--warm-gray);
+    letter-spacing: 0.05em;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 2rem;
+  }
+
+  .footer-links a {
+    font-size: 0.72rem;
+    color: var(--warm-gray);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    transition: color 0.3s;
+  }
+
+  .footer-links a:hover { color: var(--off-white); }
+
+  /* LIGHTBOX */
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(10,10,10,0.96);
+    align-items: center;
+    justify-content: center;
+    cursor: zoom-out;
+  }
+
+  .lightbox.active { display: flex; }
+
+  .lightbox-img {
+    max-width: 92vw;
+    max-height: 90vh;
+    object-fit: contain;
+    display: block;
+    cursor: default;
+    transition: opacity 0.2s;
+    animation: lbFadeIn 0.25s ease;
+  }
+
+  @keyframes lbFadeIn {
+    from { opacity: 0; transform: scale(0.97); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+
+  .lightbox-close {
+    position: absolute;
+    top: 1.5rem;
+    right: 2rem;
+    background: none;
+    border: none;
+    color: var(--warm-gray);
+    font-size: 1.8rem;
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.2s;
+    z-index: 1001;
+  }
+
+  .lightbox-close:hover { color: var(--off-white); }
+
+  .lightbox-prev, .lightbox-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: 1px solid rgba(150,144,136,0.3);
+    color: var(--warm-gray);
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+    z-index: 1001;
+  }
+
+  .lightbox-prev { left: 2rem; }
+  .lightbox-next { right: 2rem; }
+  .lightbox-prev:hover, .lightbox-next:hover { border-color: var(--accent); color: var(--off-white); }
+
+  .lightbox-counter {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--warm-gray);
+  }
+
+  .portfolio-hidden { display: none; }
+
+  .btn-load-more {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--warm-gray);
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.85rem 2.5rem;
+    cursor: pointer;
+    transition: border-color 0.3s, color 0.3s;
+  }
+
+  .btn-load-more:hover { border-color: var(--accent); color: var(--off-white); }
+
+  /* BEFORE / AFTER */
+  .beforeafter {
+    padding: 7rem 3rem;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ba-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-bottom: 3rem;
+    align-items: end;
+  }
+
+  .ba-desc {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: var(--warm-gray);
+  }
+
+  .ba-slider-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/7;
+    overflow: hidden;
+    cursor: col-resize;
+    user-select: none;
+    background: #1a1816;
+  }
+
+  .ba-after, .ba-before {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .ba-after img, .ba-before img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
+  }
+
+  .ba-before {
+    clip-path: inset(0 50% 0 0);
+  }
+
+  .ba-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ba-placeholder-after { background: #222018; }
+  .ba-placeholder-before { background: #1a1816; }
+
+  .ba-divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    background: var(--accent);
+    transform: translateX(-50%);
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  .ba-handle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.4);
+  }
+
+  .ba-label {
+    position: absolute;
+    bottom: 1.25rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.75rem;
+    background: rgba(14,14,14,0.7);
+    color: var(--off-white);
+    z-index: 5;
+    pointer-events: none;
+  }
+
+  .ba-label-before { left: 1.25rem; }
+  .ba-label-after { right: 1.25rem; }
+
+  @media (max-width: 900px) {
+    .beforeafter { padding: 4rem 1.5rem; }
+    .ba-header { grid-template-columns: 1fr; gap: 1.5rem; }
+    .ba-slider-wrap { aspect-ratio: 4/3; }
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow { animation: fadeUp 0.8s ease 0.2s both; }
+  .hero-title { animation: fadeUp 0.8s ease 0.4s both; }
+  .hero-desc { animation: fadeUp 0.8s ease 0.6s both; }
+  .cta-row { animation: fadeUp 0.8s ease 0.8s both; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    nav ul { display: none; }
+    .nav-toggle { display: flex; }
+    nav.open { background: rgba(14,14,14,0.98); }
+    nav.open ul {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: rgba(14,14,14,0.98);
+      border-bottom: 1px solid var(--border);
+      padding: 0.5rem 1.5rem 1.5rem;
+    }
+    nav.open ul a { display: block; padding: 0.9rem 0; font-size: 0.8rem; }
+
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 7rem 1.5rem 4rem; }
+
+    .services { grid-template-columns: 1fr; gap: 2rem; padding: 4rem 1.5rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .service-card-wide { grid-column: auto; }
+
+    .portfolio { padding: 4rem 1.5rem; }
+    .portfolio-grid { grid-template-columns: repeat(6, 1fr); }
+    .portfolio-item:nth-child(n) { grid-column: span 3; }
+    .portfolio-item:nth-child(n)::before { padding-top: 75%; }
+    .portfolio-item:nth-child(1) { grid-column: span 6; }
+    .portfolio-item:nth-child(1)::before { padding-top: 56%; }
+    .portfolio-item:nth-child(12) { grid-column: span 6; }
+    .portfolio-item:nth-child(12)::before { padding-top: 56%; }
+
+    .process { padding: 4rem 1.5rem; }
+    .process-header { grid-template-columns: 1fr; gap: 1.5rem; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .process-steps::before { display: none; }
+
+    .stats { grid-template-columns: 1fr 1fr; padding: 3rem 1.5rem; }
+    .stat { border-right: none; border-bottom: 1px solid var(--border); padding: 1.5rem 0; }
+    .stat:last-child { border-bottom: none; }
+    .stat:not(:first-child) { padding-left: 0; }
+
+    .contact { grid-template-columns: 1fr; gap: 3rem; padding: 4rem 1.5rem; }
+
+    footer { flex-direction: column; gap: 1rem; padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="siteNav">
+  <a href="#" class="logo" aria-label="nviz.space"><svg viewBox="0 0 1938 698" aria-hidden="true"><path fill-rule="evenodd" d="M492.1 474.9L492.0 521.5L860.1 698.4L860.1 604.0L538.2 491.1L860.2 94.3L860.1 0.0L492.0 176.9L492.0 223.5L761.9 128.8ZM180.1 611.9L218.8 593.3L218.8 240.7L298.0 555.2L338.1 536.0L417.1 200.4L380.0 182.6L318.5 462.0L224.8 108.0L180.0 86.5L180.0 511.6L61.4 29.5L0.0 0.0L0.0 698.4L61.4 668.9L61.4 208.6ZM430.0 326.4L430.0 491.8L463.1 507.7L463.1 323.8ZM1012 214L1152 214L1132 247L1045 247L1045 327L1152 351L1152 484L1012 484L1032 451L1119 451L1119 378L1012 354ZM1214 214L1354 214L1354 355L1247 380L1247 484L1214 484ZM1247 247L1247 345L1321 327L1321 247ZM1452 214L1488 214L1558 484L1522 484L1470 282L1418 484L1382 484ZM1602 214L1742 214L1722 247L1635 247L1635 451L1722 451L1742 484L1602 484ZM1804 214L1938 214L1918 247L1837 247L1837 333L1918 333L1898 366L1837 366L1837 451L1918 451L1938 484L1804 484Z"/><path class="dot" d="M930 446L968 446L968 484L930 484Z"/></svg></a>
+  <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu"><span></span><span></span></button>
+  <ul id="navMenu">
+    <li><a href="#portfolio">Work</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <h1 class="hero-eyebrow">3D rendering services for architects, designers &amp; real estate</h1>
+    <p class="hero-title">Visualise<br>your <em>space</em></p>
+    <p class="hero-desc">Photorealistic interior and exterior renders for architects, designers, and real estate agencies. Delivered in 4–6 business days.</p>    <div class="cta-row">
+      <a href="#contact" class="btn-primary">Start a project</a>
+      <a href="#portfolio" class="btn-ghost">View work</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-image-grid">
+      <div class="hero-img">
+        <img src="img12.webp" style="width:100%;height:100%;object-fit:cover;display:block;" alt="Cantilevered modern villa render with infinity pool against mountains at dusk">
+      </div>
+      <div class="hero-bottom-row">
+        <div class="hero-img">
+          <img src="img13.webp" style="width:100%;height:100%;object-fit:cover;display:block;" alt="Warm Scandinavian living room interior render with linen sofa and built-in shelving">
+        </div>
+        <div class="hero-img">
+          <img src="img6.webp" style="width:100%;height:100%;object-fit:cover;display:block;" alt="Stone and timber cottage exterior render with dormer windows and cottage garden">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>Interior Renders</span><span class="dot">·</span>
+    <span>Exterior Visualization</span><span class="dot">·</span>
+    <span>Material & Texture Variations</span><span class="dot">·</span>
+    <span>Object Inpainting</span><span class="dot">·</span>
+    <span>Render Enhancement</span><span class="dot">·</span>
+    <span>4–6 Day Turnaround</span><span class="dot">·</span>
+    <span>Interior Renders</span><span class="dot">·</span>
+    <span>Exterior Visualization</span><span class="dot">·</span>
+    <span>Material & Texture Variations</span><span class="dot">·</span>
+    <span>Object Inpainting</span><span class="dot">·</span>
+    <span>Render Enhancement</span><span class="dot">·</span>
+    <span>4–6 Day Turnaround</span><span class="dot">·</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div>
+    <p class="section-label">What we offer</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <h3 class="service-title">Interior & Exterior Renders</h3>
+      <p class="service-desc">Photorealistic stills of any space — living rooms, kitchens, facades, landscapes. Delivered ready for client presentations, social media, or planning submissions.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <h3 class="service-title">Material & Object Variations</h3>
+      <p class="service-desc">Swap finishes, textures, and furniture across the same scene. Show multiple options in one presentation without rebuilding the scene from scratch.</p>
+    </div>
+    <div class="service-card service-card-wide">
+      <div class="service-num">03</div>
+      <h3 class="service-title">Render Enhancement</h3>
+      <p class="service-desc">Already have a 3D render that looks flat or unconvincing? We take existing renders and transform them into photorealistic images. Better lighting, richer materials, cinematic depth — no re-modeling required.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="portfolio" id="portfolio">
+  <div class="portfolio-header">
+    <div>
+      <p class="section-label" style="margin-bottom:0.75rem;">Selected work</p>
+      <h2 class="section-title">Recent<br>projects</h2>
+    </div>
+    <a href="#contact" class="btn-ghost" style="margin-bottom:0.5rem;">Commission a render</a>
+  </div>
+
+  <div class="portfolio-grid" id="portfolioGrid">
+    <div class="portfolio-item"><img src="img1.webp" class="portfolio-img" loading="lazy" alt="Modern three-storey house exterior render with timber cladding and glass balconies at dusk"><div class="portfolio-overlay"></div></div>
+    <div class="portfolio-item"><img src="img2.webp" class="portfolio-img" loading="lazy" alt="Contemporary hillside villa exterior render with wild grass landscape at sunset"><div class="portfolio-overlay"></div></div>
+    <div class="portfolio-item"><img src="img3.webp" class="portfolio-img" loading="lazy" alt="Minimalist white house entrance render with timber door and wide stone steps"><div class="portfolio-overlay"></div></div>
+    <div class="portfolio-item"><img src="img4.webp" class="portfolio-img" loading="lazy" alt="Apartment building facade render with timber soffits and glass balconies"><div class="portfolio-overlay"></div></div>
+    <div class="portfolio-item"><img src="img5.webp" class="portfolio-img" loading="lazy" alt="Dark timber-clad barn house exterior render on a lawn at golden hour"><div class="portfolio-overlay"></div></div>
+    <div class="portfolio-item"><img src="img6.webp" class="portfolio-img" loading="lazy" alt="Stone and timber cottage exterior render with dormer windows and cottage garden"><div class="portfolio-overlay"></div></div>
+    <div class="portfolio-item"><img src="img7.webp" class="portfolio-img" loading="lazy" alt="Rustic living room interior render with vaulted timber ceiling and fireplace"><div class="portfolio-overlay"></div></div>
+    <div class="portfolio-item"><img src="img8.webp" class="portfolio-img" loading="lazy" alt="Classic white kitchen interior render with butcher block island and brass pendants"><div class="portfolio-overlay"></div></div>
+    <div class="portfolio-item"><img src="img9.webp" class="portfolio-img" loading="lazy" alt="Pink plaster apartment facade render with recessed glass balconies"><div class="portfolio-overlay"></div></div>
+    <div class="portfolio-item"><img src="img10.webp" class="portfolio-img" loading="lazy" alt="Modern white two-storey house exterior render with large windows at sunset"><div class="portfolio-overlay"></div></div>
+    <div class="portfolio-item"><img src="img11.webp" class="portfolio-img" loading="lazy" alt="Luxury single-storey villa render with stone wall, palm trees and lit swimming pool at dusk"><div class="portfolio-overlay"></div></div>
+    <div class="portfolio-item"><img src="img12.webp" class="portfolio-img" loading="lazy" alt="Cantilevered modern villa render with infinity pool against mountains at dusk"><div class="portfolio-overlay"></div></div>
+    <div class="portfolio-item portfolio-hidden"><img src="img13.webp" class="portfolio-img" loading="lazy" alt="Warm Scandinavian living room interior render with linen sofa and built-in shelving"><div class="portfolio-overlay"></div></div>
+    <div class="portfolio-item portfolio-hidden"><img src="img14.webp" class="portfolio-img" loading="lazy" alt="Minimal white kitchen interior render with marble island and pendant lights"><div class="portfolio-overlay"></div></div>
+    <div class="portfolio-item portfolio-hidden"><img src="img15.webp" class="portfolio-img" loading="lazy" alt="Japandi living room interior render with boucle sofa and candles"><div class="portfolio-overlay"></div></div>
+    <div class="portfolio-item portfolio-hidden"><img src="img16.webp" class="portfolio-img" loading="lazy" alt="Minimal bathroom interior render with freestanding bathtub and white tiles"><div class="portfolio-overlay"></div></div>
+    <div class="portfolio-item portfolio-hidden"><img src="img17.webp" class="portfolio-img" loading="lazy" alt="Mediterranean living room interior render with lime-washed walls and arched window"><div class="portfolio-overlay"></div></div>
+    <div class="portfolio-item portfolio-hidden"><img src="img18.webp" class="portfolio-img" loading="lazy" alt="Serene bedroom interior render with oak bed frame and sheer curtains"><div class="portfolio-overlay"></div></div>
+  </div>
+
+  <div style="text-align:center; margin-top:3rem;">
+    <button class="btn-load-more" id="loadMoreBtn" onclick="loadMore()">Load more</button>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="process-header">
+    <div>
+      <p class="section-label" style="margin-bottom:0.75rem;">How it works</p>
+      <h2 class="section-title">Simple.<br>Fast.<br>Photorealistic.</h2>
+    </div>
+    <p class="process-desc">Most projects delivered within 4–6 business days from model approval. Render enhancement and material or furniture variations take 1–2 business days. No complex briefing forms — just send us your plans and references.</p>
+  </div>
+  <div class="process-steps">
+    <div class="process-step">
+      <div class="step-dot"></div>
+      <p class="step-num">Step 01</p>
+      <h3 class="step-title">Send your brief</h3>
+      <p class="step-desc">Share your floor plans, 3D model, or reference images. The more detail you provide, the closer the first result will be to your vision.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-dot"></div>
+      <p class="step-num">Step 02</p>
+      <h3 class="step-title">Model approval</h3>
+      <p class="step-desc">We send you an unrendered preview of the 3D scene for approval. Once confirmed, the geometry is locked — keeping revisions clean and your project on schedule.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-dot"></div>
+      <p class="step-num">Step 03</p>
+      <h3 class="step-title">Render & refine</h3>
+      <p class="step-desc">We apply lighting, materials, and atmosphere to match your references. One round of style revisions — lighting, mood, time of day — is included.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-dot"></div>
+      <p class="step-num">Step 04</p>
+      <h3 class="step-title">Delivery</h3>
+      <p class="step-desc">High-resolution, camera-ready images delivered in 4–6 business days from model approval, or 48 hours with rush delivery. Ready for presentations, marketing, and planning submissions.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE / AFTER -->
+<section class="beforeafter" id="enhancement">
+  <div class="ba-header">
+    <div>
+      <p class="section-label" style="margin-bottom:0.75rem;">Render enhancement</p>
+      <h2 class="section-title">From 3D render<br>to <em style="font-family:'Cormorant Garamond',serif;color:var(--accent);">photograph</em></h2>
+    </div>
+    <p class="ba-desc">We take existing 3D renders and transform them into photorealistic images. Better light, richer materials, cinematic depth — no re-modeling required. Drag the slider to see the difference.</p>
+  </div>
+
+  <div class="ba-slider-wrap" id="baSlider">
+    <div class="ba-after">
+      <img src="after.webp" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" alt="After: the same scene enhanced into a photorealistic image">
+    </div>
+    <div class="ba-before" id="baBefore">
+      <img src="before.webp" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" alt="Before: original 3D render">
+    </div>
+    <div class="ba-divider" id="baDivider">
+      <div class="ba-handle">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <path d="M7 4L1 10L7 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M13 4L19 10L13 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+    <div class="ba-label ba-label-before">Before</div>
+    <div class="ba-label ba-label-after">After</div>
+  </div>
+</section>
+
+<!-- BEFORE / AFTER — EDITING -->
+<section class="beforeafter" id="editing" style="border-top:none;padding-top:0;">
+  <div class="ba-header">
+    <div>
+      <p class="section-label" style="margin-bottom:0.75rem;">Material & object editing</p>
+      <h2 class="section-title">Change anything.<br><em style="font-family:'Cormorant Garamond',serif;color:var(--accent);">Instantly.</em></h2>
+    </div>
+    <p class="ba-desc">Swap furniture, replace textures, change wall colors, add or remove objects — all without touching the original 3D file. Drag the slider to see an editing example.</p>
+  </div>
+
+  <div class="ba-slider-wrap" id="baSlider2">
+    <div class="ba-after">
+      <img src="editafter.jpg" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" alt="After: the scene with edited materials and objects">
+    </div>
+    <div class="ba-before" id="baBefore2">
+      <img src="editbefore.jpg" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" alt="Before: the original scene before editing">
+    </div>
+    <div class="ba-divider" id="baDivider2">
+      <div class="ba-handle">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <path d="M7 4L1 10L7 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M13 4L19 10L13 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+    <div class="ba-label ba-label-before">Before</div>
+    <div class="ba-label ba-label-after">After</div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <div class="stat-num">4–6<span>days</span></div>
+    <p class="stat-label">Average turnaround</p>
+  </div>
+  <div class="stat">
+    <div class="stat-num">24<span>h</span></div>
+    <p class="stat-label">Quote response</p>
+  </div>
+  <div class="stat">
+    <div class="stat-num">4K</div>
+    <p class="stat-label">Output resolution</p>
+  </div>
+  <div class="stat">
+    <div class="stat-num">3<span>+</span></div>
+    <p class="stat-label">Services offered</p>
+  </div>
+</div>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="pricing-header">
+    <p class="section-label" style="margin-bottom:0.75rem;">Pricing</p>
+    <h2 class="section-title">Starting rates</h2>
+    <p class="pricing-desc">Prices below are for orientation. Every project is different — <a href="#contact" style="color:var(--accent);text-decoration:none;">get in touch</a> for an exact quote.</p>
+  </div>
+  <div class="price-table-wrap">
+    <table class="price-table">
+      <thead>
+        <tr>
+          <th>Service</th>
+          <th>Description</th>
+          <th>From</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Interior render</td>
+          <td>Photorealistic interior, stock environment & sky</td>
+          <td>$249</td>
+        </tr>
+        <tr>
+          <td>Exterior render</td>
+          <td>Photorealistic exterior, stock environment & sky</td>
+          <td>$349</td>
+        </tr>
+        <tr>
+          <td>Site-accurate render</td>
+          <td>Matched to your real location, exact landscape & surroundings</td>
+          <td>$399</td>
+        </tr>
+        <tr>
+          <td>Exact furniture/fixtures render</td>
+          <td>Specific furniture, fittings, or products matched precisely</td>
+          <td>$349</td>
+        </tr>
+        <tr>
+          <td>Site + furniture accurate</td>
+          <td>Both site and furniture precision combined</td>
+          <td>$479</td>
+        </tr>
+        <tr>
+          <td>Extra view</td>
+          <td>Additional angle of an existing scene</td>
+          <td>$125</td>
+        </tr>
+        <tr>
+          <td>Render enhancement</td>
+          <td>Photorealistic upgrade of your existing render — lighting, materials, detail, and upscaling to 4K</td>
+          <td>$110</td>
+        </tr>
+        <tr>
+          <td>Material/object variation</td>
+          <td>Same scene with different finishes, textures, furniture, or objects</td>
+          <td>$110</td>
+        </tr>
+        <tr class="price-table-note">
+          <td>Large projects</td>
+          <td>Full developments, multiple buildings, ongoing contracts</td>
+          <td>Custom</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="price-note">All renders include one style revision round; additional rounds are $45 each. Structural changes after model approval are quoted separately. Providing your own 3D model? We include one extra view at no additional cost.</p>
+    <p class="price-note" style="margin-top:0.75rem;">Ordering 5 or more views? Get 15% off. Need it sooner? Rush delivery in 48 hours from model approval is available for +50%.</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-left">
+    <p class="section-label" style="margin-bottom:1rem;">Get in touch</p>
+    <h2>Let's visualize<br>your next<br><em style="font-family:'Cormorant Garamond',serif; color:var(--accent);">project</em></h2>
+    <p>Tell us what you're working on and we'll get back to you with a quote and timeline within 24 hours.</p>
+    <div class="contact-detail" style="margin-top:2rem;">
+      <strong><a href="mailto:info@nviz.space" style="color:var(--off-white);text-decoration:none;">info@nviz.space</a></strong>
+    </div>
+    <div class="contact-detail">
+      <strong style="color:var(--warm-gray);font-weight:300;font-size:0.85rem;">When reaching out, feel free to include your floor plans, references, mood boards, or a link to your project. The more detail the better.</strong>
+    </div>
+  </div>
+  <div class="contact-right">
+    <a href="mailto:info@nviz.space?subject=Project%20Enquiry%20%E2%80%94%20nviz.space" class="mailto-btn">
+      <span class="mailto-label">Send us an email</span>
+      <span class="mailto-address">info@nviz.space</span>
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" style="flex-shrink:0;">
+        <path d="M4 10h12M10 4l6 6-6 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+    <div class="contact-hints">
+      <p class="hint-title">What to include in your email:</p>
+      <ul class="hint-list">
+        <li>Type of project — interior, exterior, or both</li>
+        <li>Floor plans, sketches, or 3D model if you have one</li>
+        <li>Reference images or mood board</li>
+        <li>Your timeline and deadline</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 nviz.space. All rights reserved.</p>
+  <div class="footer-links">
+    <a href="#portfolio">Work</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose">×</button>
+  <button class="lightbox-prev" id="lightboxPrev">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="">
+  <button class="lightbox-next" id="lightboxNext">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="lightbox-counter" id="lightboxCounter"></div>
+</div>
+
+<script>
+(function() {
+  const nav = document.getElementById('siteNav');
+  const toggle = document.getElementById('navToggle');
+  function setOpen(open) {
+    nav.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  toggle.addEventListener('click', function() { setOpen(!nav.classList.contains('open')); });
+  document.querySelectorAll('#navMenu a').forEach(function(a) {
+    a.addEventListener('click', function() { setOpen(false); });
+  });
+})();
+
+function loadMore() {
+  document.querySelectorAll('.portfolio-hidden').forEach(function(el) { el.classList.remove('portfolio-hidden'); });
+  document.getElementById('loadMoreBtn').style.display = 'none';
+}
+
+(function() {
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lightboxImg');
+  const lbCounter = document.getElementById('lightboxCounter');
+  let images = [];
+  let current = 0;
+
+  function getImages() {
+    return Array.from(document.querySelectorAll('.portfolio-item:not(.portfolio-hidden) .portfolio-img'));
+  }
+
+  function open(img) {
+    images = getImages();
+    current = Math.max(images.indexOf(img), 0);
+    lbImg.src = images[current].src;
+    lbCounter.textContent = (current + 1) + ' / ' + images.length;
+    lightbox.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function close() {
+    lightbox.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  function prev() {
+    current = (current - 1 + images.length) % images.length;
+    lbImg.src = images[current].src;
+    lbCounter.textContent = (current + 1) + ' / ' + images.length;
+  }
+
+  function next() {
+    current = (current + 1) % images.length;
+    lbImg.src = images[current].src;
+    lbCounter.textContent = (current + 1) + ' / ' + images.length;
+  }
+
+  document.querySelectorAll('.portfolio-item').forEach(function(item) {
+    item.addEventListener('click', function() { open(item.querySelector('.portfolio-img')); });
+  });
+
+  document.getElementById('lightboxClose').addEventListener('click', close);
+  document.getElementById('lightboxPrev').addEventListener('click', function(e) { e.stopPropagation(); prev(); });
+  document.getElementById('lightboxNext').addEventListener('click', function(e) { e.stopPropagation(); next(); });
+  lightbox.addEventListener('click', function(e) { if (e.target === lightbox) close(); });
+
+  document.addEventListener('keydown', function(e) {
+    if (!lightbox.classList.contains('active')) return;
+    if (e.key === 'ArrowLeft') prev();
+    if (e.key === 'ArrowRight') next();
+    if (e.key === 'Escape') close();
+  });
+})();
+</script>
+
+<script>
+(function() {
+  const slider = document.getElementById('baSlider2');
+  const before = document.getElementById('baBefore2');
+  const divider = document.getElementById('baDivider2');
+  if (!slider) return;
+
+  let dragging = false;
+
+  function setPosition(x) {
+    const rect = slider.getBoundingClientRect();
+    let pct = (x - rect.left) / rect.width;
+    pct = Math.min(Math.max(pct, 0.02), 0.98);
+    before.style.clipPath = 'inset(0 ' + ((1 - pct) * 100).toFixed(2) + '% 0 0)';
+    divider.style.left = (pct * 100).toFixed(2) + '%';
+  }
+
+  slider.addEventListener('mousedown', function(e) { dragging = true; setPosition(e.clientX); });
+  window.addEventListener('mousemove', function(e) { if (dragging) setPosition(e.clientX); });
+  window.addEventListener('mouseup', function() { dragging = false; });
+  slider.addEventListener('touchstart', function(e) { dragging = true; setPosition(e.touches[0].clientX); }, { passive: true });
+  window.addEventListener('touchmove', function(e) { if (dragging) setPosition(e.touches[0].clientX); }, { passive: true });
+  window.addEventListener('touchend', function() { dragging = false; });
+})();
+</script>
+<script>
+(function() {
+  const slider = document.getElementById('baSlider');
+  const before = document.getElementById('baBefore');
+  const divider = document.getElementById('baDivider');
+  if (!slider) return;
+
+  let dragging = false;
+
+  function setPosition(x) {
+    const rect = slider.getBoundingClientRect();
+    let pct = (x - rect.left) / rect.width;
+    pct = Math.min(Math.max(pct, 0.02), 0.98);
+    const right = ((1 - pct) * 100).toFixed(2) + '%';
+    before.style.clipPath = 'inset(0 ' + right + ' 0 0)';
+    divider.style.left = (pct * 100).toFixed(2) + '%';
+  }
+
+  slider.addEventListener('mousedown', function(e) {
+    dragging = true;
+    setPosition(e.clientX);
+  });
+
+  window.addEventListener('mousemove', function(e) {
+    if (!dragging) return;
+    setPosition(e.clientX);
+  });
+
+  window.addEventListener('mouseup', function() { dragging = false; });
+
+  slider.addEventListener('touchstart', function(e) {
+    dragging = true;
+    setPosition(e.touches[0].clientX);
+  }, { passive: true });
+
+  window.addEventListener('touchmove', function(e) {
+    if (!dragging) return;
+    setPosition(e.touches[0].clientX);
+  }, { passive: true });
+
+  window.addEventListener('touchend', function() { dragging = false; });
+})();
+</script>
+</body>
+</html>
