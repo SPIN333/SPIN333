@@ -1,7 +1,7 @@
 // The painted wall. Three noises work on each other, as in a TouchDesigner network: noise 1 draws the shapes, noise 2 bends them, noise 3 breaks up the colours.
 // The painting is worked out on a flat picture first (only while something changes), then laid on the plaster with the wall's own baked light.
 import * as THREE from 'three';
-import { shader } from './look.js?v=5';
+import { shader } from './look.js?v=6';
 
 export const KINDS = [['clouds', 'Clouds'], ['veins', 'Veins'], ['cells', 'Cells'], ['waves', 'Waves'], ['melt', 'Melt']];
 export const PALETTES = [
@@ -26,22 +26,30 @@ float simplex( vec3 v ) { const vec2 C = vec2( 1.0 / 6.0, 1.0 / 3.0 ); vec3 i = 
 float fbm( vec3 p ) { return simplex( p ) * 0.6 + simplex( p * 2.03 + 7.1 ) * 0.27 + simplex( p * 4.1 + 13.7 ) * 0.13; }
 vec3 h33( vec3 p ) { p = fract( p * vec3( 0.1031, 0.1030, 0.0973 ) ); p += dot( p, p.yxz + 33.33 ); return fract( ( p.xxy + p.yxx ) * p.zyx ); }
 float cells( vec3 p ) { vec2 g = floor( p.xy ), f = p.xy - g; float a = 8.0, b = 8.0; for ( int y = -1; y <= 1; y ++ ) for ( int x = -1; x <= 1; x ++ ) { vec2 o = vec2( float( x ), float( y ) ); vec3 r = h33( vec3( g + o + 50.0, 3.0 ) ); vec2 d = o + 0.5 + 0.38 * sin( p.z * 1.4 + 6.2831853 * r.xy ) - f; float q = dot( d, d ); if ( q < a ) { b = a; a = q; } else if ( q < b ) b = q; } a = sqrt( a ); b = sqrt( b ); return clamp( ( b - a ) * 1.7 - 0.62 + 0.35 * ( 0.6 - a ), -1.0, 1.0 ); }
-float field( int kind, vec3 p ) {      // one noise, about -1 to 1
-  if ( kind == 1 ) { float a = 1.0 - abs( simplex( p * 0.8 ) ), b = 1.0 - abs( simplex( p * 1.7 + 4.0 ) ); return a * a * 1.35 + b * b * 0.55 - 1.0; }
-  if ( kind == 4 ) {      // melting paint: big pools that run down in long rounded tongues, one colour inside the other
+float field( vec3 p ) {      // one noise, about -1 to 1
+  #if KIND == 1
+    float a = 1.0 - abs( simplex( p * 0.8 ) ), b = 1.0 - abs( simplex( p * 1.7 + 4.0 ) ); return a * a * 1.35 + b * b * 0.55 - 1.0;
+  #elif KIND == 2
+    return cells( p * 1.15 );
+  #elif KIND == 3
+    return sin( p.y * 3.6 + 1.7 * simplex( vec3( p.xy * 0.42, p.z ) ) + 0.5 * simplex( p ) ) * 0.95;
+  #elif KIND == 4
+       // melting paint: big pools that run down in long rounded tongues, one colour inside the other
     float side = simplex( vec3( p.x * 0.22, p.y * 0.12, p.z + 2.0 ) ), run = simplex( vec3( p.x * 0.80, 3.0, p.z ) ) * 0.85 + simplex( vec3( p.x * 1.9, 11.0, p.z ) ) * 0.30; vec2 g = vec2( p.x + 0.55 * simplex( vec3( p.xy * 0.42, p.z + 14.0 ) ), p.y * 0.55 + run * ( 0.75 + 0.5 * side ) );
-    float h = simplex( vec3( g.x * 0.40, g.y * 0.52, p.z + 6.0 ) ) + 0.22 * simplex( vec3( g.x * 0.95, g.y * 0.9, p.z + 31.0 ) ); return sin( h * 3.5 + side * 1.6 ); }
-  if ( kind == 2 ) return cells( p * 1.15 ); if ( kind == 3 ) return sin( p.y * 3.6 + 1.7 * simplex( vec3( p.xy * 0.42, p.z ) ) + 0.5 * simplex( p ) ) * 0.95;
-  return fbm( p ) * 1.35; }`;
+    float h = simplex( vec3( g.x * 0.40, g.y * 0.52, p.z + 6.0 ) ) + 0.22 * simplex( vec3( g.x * 0.95, g.y * 0.9, p.z + 31.0 ) ); return sin( h * 3.5 + side * 1.6 );
+  #else
+    return fbm( p ) * 1.35;
+  #endif
+}`;
 
-const PAINT = `precision highp float; varying vec2 at; uniform vec3 pal[ 5 ]; uniform float hue, sat, con, size1, edge1, size2, bend, size3, mix3, t; uniform int kind1, kind2, kind3; uniform vec2 seed; uniform vec2 dim;
+// one noise at a time, each into its own picture. The place where it is read is moved by the noises before it (wx, wy, a)
+const LAYER = `precision highp float; varying vec2 at; uniform vec2 dim; uniform vec3 off; uniform float scale, kw, ka; uniform sampler2D wx, wy, ta;
 ${NOISE}
+void main() { vec2 w = vec2( texture2D( wx, at ).r, texture2D( wy, at ).r ); gl_FragColor = vec4( field( vec3( at * dim * scale + off.xy + w * kw + texture2D( ta, at ).r * ka, off.z ) ), 0.0, 0.0, 1.0 ); }`;
+const PAINT = `precision highp float; varying vec2 at; uniform vec3 pal[ 5 ]; uniform float hue, sat, con, edge1, mix3; uniform sampler2D ta, tb;
 vec3 turn( vec3 c, float a ) { const vec3 k = vec3( 0.57735 ); float s = sin( a ), q = cos( a ); return c * q + cross( k, c ) * s + k * dot( k, c ) * ( 1.0 - q ); }
 vec3 ramp( float v, float e, out float lay ) { v = clamp( v, 0.0, 0.9999 ) * 4.0; float i = floor( v ), f = v - i, w = max( mix( 0.5, 0.0, smoothstep( 0.0, 0.94, sqrt( e ) ) ), min( fwidth( v ) * 0.8, 0.5 ) ), k = smoothstep( 0.5 - w, 0.5 + w, f ); int j = int( i ); vec3 a = j == 0 ? pal[ 0 ] : j == 1 ? pal[ 1 ] : j == 2 ? pal[ 2 ] : pal[ 3 ], b = j == 0 ? pal[ 1 ] : j == 1 ? pal[ 2 ] : j == 2 ? pal[ 3 ] : pal[ 4 ]; lay = ( i + k ) / 4.0; return mix( a, b, k ); }
-void main() { vec2 p = at * dim; float s1 = mix( 2.6, 0.17, pow( size1, 0.6 ) ), s2 = mix( 2.4, 0.14, pow( size2, 0.6 ) ), s3 = mix( 4.0, 0.22, pow( size3, 0.6 ) );
-  vec3 q = vec3( p * s2 + seed.yx, t * 0.8 ); vec2 w = vec2( field( kind2, q ), field( kind2, q + vec3( 5.2, 1.3, 2.7 ) ) );      // noise 2 pushes the place where noise 1 is read
-  float a = field( kind1, vec3( p * s1 + seed + w * bend * 1.25, t ) );
-  float b = field( kind3, vec3( p * s3 - seed + a * 0.55 + w * bend * 0.35, t * 1.3 + 9.0 ) );                                    // noise 3 is read through the other two
+void main() { float a = texture2D( ta, at ).r, b = texture2D( tb, at ).r;
   float v = 0.5 + a * mix( 0.36, 0.44, con ) + b * mix3 * 0.42, lay; vec3 c = ramp( v, edge1, lay );
   float line = smoothstep( 0.62, 0.86, b ) * mix3; c = mix( c, pal[ int( mod( floor( lay * 4.0 + 2.5 ), 5.0 ) ) ], line * 0.55 * smoothstep( 0.2, 0.6, edge1 ) );
   c = max( turn( c, ( hue - 0.5 ) * 6.2831853 ), 0.0 ); float g = dot( c, vec3( 0.2126, 0.7152, 0.0722 ) ); c = max( mix( vec3( g ), c, sat * 2.0 ), 0.0 );
@@ -52,7 +60,13 @@ export function mural(renderer, wallSkin, light, small) {
   let now = make(), old = make(); const lin = x => { const c = new THREE.Color('#' + x); return new THREE.Vector3(c.r, c.g, c.b); };
   const U = { pal: { value: PALETTES[0].c.map(lin) }, t: { value: 0 }, seed: { value: new THREE.Vector2(...FIRST) }, dim: { value: new THREE.Vector2(w, h) } }; for (const k of FLOW) U[k] = { value: START[k] / 100 }; for (const k of ['kind1', 'kind2', 'kind3']) U[k] = { value: START[k] };
   const tri = new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3)), flat = new THREE.Mesh(tri, new THREE.ShaderMaterial({ uniforms: U, toneMapped: false, depthTest: false, depthWrite: false, vertexShader: 'varying vec2 at; void main() { at = position.xy * 0.5 + 0.5; gl_Position = vec4( position.xy, 0.0, 1.0 ); }', fragmentShader: PAINT })); flat.frustumCulled = false; const eye = new THREE.Camera();
-  const paint = () => { const r = renderer.getRenderTarget(); renderer.setRenderTarget(now); renderer.render(flat, eye); renderer.setRenderTarget(r); };
+  const sheet = () => new THREE.WebGLRenderTarget(tw, th, { type: THREE.HalfFloatType, depthBuffer: false, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter }), wx = sheet(), wy = sheet(), one = sheet(), two = sheet(), none = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1); none.needsUpdate = true; U.ta = { value: one.texture }; U.tb = { value: two.texture };
+  const layers = {}, N = { dim: U.dim, off: { value: new THREE.Vector3() }, scale: { value: 1 }, kw: { value: 0 }, ka: { value: 0 }, wx: { value: none }, wy: { value: none }, ta: { value: none } }, colour = flat.material, size = (v, a, b) => a + (b - a) * v ** .6;
+  const layer = (kind, to, scale, x, y, z, kw = 0, a = none, ka = 0) => { flat.material = layers[kind] ??= new THREE.ShaderMaterial({ uniforms: N, defines: { KIND: kind }, toneMapped: false, depthTest: false, depthWrite: false, vertexShader: colour.vertexShader, fragmentShader: LAYER }); N.scale.value = scale; N.off.value.set(x, y, z); N.kw.value = kw; N.ka.value = ka; N.wx.value = kw ? wx.texture : none; N.wy.value = kw ? wy.texture : none; N.ta.value = a; renderer.setRenderTarget(to); renderer.render(flat, eye); };
+  const paint = () => { const r = renderer.getRenderTarget(), { x, y } = U.seed.value, t = U.t.value, k = n => U[n].value, s2 = size(k('size2'), 2.4, .14);
+    layer(k('kind2'), wx, s2, y, x, t * .8); layer(k('kind2'), wy, s2, y + 5.2, x + 1.3, t * .8 + 2.7);      // noise 2 pushes the place where noise 1 is read
+    layer(k('kind1'), one, size(k('size1'), 2.6, .17), x, y, t, k('bend') * 1.25); if (k('mix3') > .001) layer(k('kind3'), two, size(k('size3'), 4, .22), -x, -y, t * 1.3 + 9, k('bend') * .35, one.texture, .55);      // noise 3 is read through the other two
+    flat.material = colour; renderer.setRenderTarget(now); renderer.render(flat, eye); renderer.setRenderTarget(r); };
   const V = { paint: { value: now.texture }, was: { value: old.texture }, wet: { value: 1 }, from: { value: new THREE.Vector2(3.8, 1.7) }, dayMap: { value: light.day }, nightMap: { value: light.night }, ranges: { value: new THREE.Vector2(...light.range) }, box: { value: new THREE.Vector4(W.y0, W.z0, w, h) }, texel: { value: new THREE.Vector2(1 / tw, 1 / th) }, ...wallSkin };
   const g = new THREE.PlaneGeometry(w, h); g.rotateY(-Math.PI / 2); const wall = new THREE.Mesh(g, shader({ uniforms: V, vertexShader: 'varying vec3 vP, vN; void main() { vec4 p = modelMatrix * vec4( position, 1.0 ); vP = p.xyz; vN = vec3( -1.0, 0.0, 0.0 ); gl_Position = projectionMatrix * viewMatrix * p; }',
     fragmentShader: `uniform sampler2D paint, was, dayMap, nightMap, map, detail; uniform vec2 ranges, size, texel, from; uniform vec4 box, mean, how; uniform vec3 tint; uniform float wet;

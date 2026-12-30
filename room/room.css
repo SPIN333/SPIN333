@@ -40,3 +40,4 @@ input[type=range] { appearance: none; background: none; height: 2rem; cursor: po
 @media (max-width: 1240px) and (min-width: 761px) { #bar-models #about { display: none; } .ranges input { width: 7.4rem; } }
 @media (max-height: 480px) { .bar { padding: .2rem .6rem; } .swatches button { width: 2.6rem; height: 2.2rem; } .rows .tabs button { padding-block: .5rem; } .ranges label { padding-block: 0; } input[type=range] { height: 1.4rem; } }
 @media (prefers-reduced-motion: reduce) { #hello, header, #top, #load { transition: none; } }
+@media (min-width: 761px) { #bar-dome { width: max-content; } }
