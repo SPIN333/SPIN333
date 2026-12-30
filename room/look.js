@@ -18,14 +18,22 @@ vec3 shine( vec3 n, vec3 v, float rough, vec3 f0, vec3 light ) {
   if ( envOn < 0.5 ) return f0 * light * 0.6;
   vec3 r = reflect( -v, n ); vec2 s = split( rough, max( dot( n, v ), 0.0 ) ); vec3 c = mirrored( r, sqrt( rough ) * 5.6 );
   return c * ( f0 * s.x + s.y ) * mix( 1.0, min( 1.0, grey( light ) / avg * 1.4 ), smoothstep( 0.08, 0.5, rough ) ); }`;
-const VERT = `attribute vec2 uv1; varying vec3 vP, vN; varying vec2 vA, vB;
-void main() { vec4 p = modelMatrix * vec4( position, 1.0 ); vP = p.xyz; vN = normalize( mat3( modelMatrix ) * normal ); vA = uv; vB = uv1; gl_Position = projectionMatrix * viewMatrix * p; }`;
+const VERT = `attribute vec2 uv1;
+#ifdef SOFT
+ attribute float soft; varying float vS;
+#endif
+ varying vec3 vP, vN; varying vec2 vA, vB;
+void main() { vec4 p = modelMatrix * vec4( position, 1.0 ); vP = p.xyz; vN = normalize( mat3( modelMatrix ) * normal ); vA = uv; vB = uv1;
+#ifdef SOFT
+ vS = soft;
+#endif
+ gl_Position = projectionMatrix * viewMatrix * p; }`;
 export const shader = o => new THREE.ShaderMaterial({ toneMapped: false, ...o, uniforms: { ...G, ...o.uniforms }, vertexShader: o.vertexShader ?? VERT, fragmentShader: HEAD + o.fragmentShader });
 const lin = h => new THREE.Color('#' + h);
 
 // one solid surface. skin = { map, detail, size, mean, tint, normal, rough, calm } is shared, so that a new choice changes every piece at once
 export function solid(kind, L, o) {
-  return shader({ side: THREE.DoubleSide, defines: { [kind]: 1, ...(o.board ? { SLIDE: 1, LIT: '0.92', LIT_NIGHT: '0.42' } : {}), ...(o.cloth ? { CLOTH: 1 } : {}), ...(o.shade ? { SHADE: 1 } : {}) },
+  return shader({ side: THREE.DoubleSide, defines: { [kind]: 1, ...(o.board ? { SLIDE: 1, LIT: '0.92', LIT_NIGHT: '0.42' } : {}), ...(o.cloth ? { CLOTH: 1 } : {}), ...(o.soft ? { SOFT: 1 } : {}), ...(o.shade ? { SHADE: 1 } : {}) },
     uniforms: { lightMap: L.map, lightRange: L.range, f0: u(o.f0 ?? new THREE.Vector3(.04, .04, .04)), plain: u(o.color ?? new THREE.Vector3(1, 1, 1)), rough: u(o.rough ?? .6), diffuse: u(o.diffuse ?? 1), ...(o.skin ?? {}), ...(o.map ? { map: o.map } : {}), ...(o.board ? { map2: o.board.map2, cut: o.board.cut, grip: o.board.grip, slid: o.board.slid, dim: o.board.dim } : {}) },
     fragmentShader: `uniform sampler2D lightMap; uniform float lightRange, rough, diffuse; uniform vec3 f0, plain; varying vec2 vA, vB;
     #ifdef SKIN
@@ -36,9 +44,16 @@ export function solid(kind, L, o) {
     #ifdef SLIDE
       uniform sampler2D map2; uniform float cut, grip, slid; uniform vec2 dim;
     #endif
+    #ifdef SOFT
+      varying float vS;
+    #endif
     void main() {
       vec3 v = normalize( cameraPosition - vP ), n = normalize( vN ); if ( dot( n, v ) < 0.0 ) n = -n; vec3 m = n, col = plain; float ro = rough;
-      vec3 light = pic4( texture2D( lightMap, vB ), lightRange ); light *= mix( bounce, vec3( 1.0 ), smoothstep( 1.6, 4.0, grey( light ) ) );
+      vec3 light = pic4( texture2D( lightMap, vB ), lightRange );
+      #ifdef SOFT
+        light *= vS * mix( 1.4, 1.0, night );
+      #endif
+      light *= mix( bounce, vec3( 1.0 ), smoothstep( 1.6, 4.0, grey( light ) ) );
       #ifdef SLIDE
         light = mix( light, vec3( 1.0, 0.985, 0.96 ) * mix( LIT, LIT_NIGHT, night ), grip );      // the picture being looked at has its own small lamp
       #endif

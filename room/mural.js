@@ -1,7 +1,7 @@
 // The painted wall. Three noises work on each other, as in a TouchDesigner network: noise 1 draws the shapes, noise 2 bends them, noise 3 breaks up the colours.
 // The painting is worked out on a flat picture first (only while something changes), then laid on the plaster with the wall's own baked light.
 import * as THREE from 'three';
-import { shader } from './look.js?v=6';
+import { shader } from './look.js?v=7';
 
 export const KINDS = [['clouds', 'Clouds'], ['veins', 'Veins'], ['cells', 'Cells'], ['waves', 'Waves'], ['melt', 'Melt']];
 export const PALETTES = [
