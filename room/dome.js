@@ -1,7 +1,7 @@
 // The pavilion on the table: a dome of flat facets. Each facet is a panel with a cut pattern, a noise pushes the whole form, and everything (panels, frame, shadows, drawings)
 // is worked out again from the same numbers. Lengths are metres in the room; the model is 1:25.
 import * as THREE from 'three';
-import { shader } from './look.js?v=10';
+import { shader } from './look.js?v=11';
 
 export const PATTERNS = [['mix', 'Mix'], ['petals', 'Petals'], ['dots', 'Dots'], ['slats', 'Slats'], ['stars', 'Stars'], ['twist', 'Twist'], ['cells', 'Cells']];
 export const FINISHES = [['white', 'White'], ['oak', 'Oak'], ['copper', 'Copper'], ['dichroic', 'Dichroic']];

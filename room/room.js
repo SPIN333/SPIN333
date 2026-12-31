@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
-import * as look from './look.js?v=10'; import { houses } from './houses.js?v=10';
-import { mural, another, PALETTES, KINDS, WALL as MURAL, START as PAINT } from './mural.js?v=10';
-import { dome as pavilion, draw, BODY, PATTERNS, FINISHES, FACETS, BOARD, AT, START } from './dome.js?v=10';
+import * as look from './look.js?v=11'; import { houses } from './houses.js?v=11';
+import { mural, another, PALETTES, KINDS, WALL as MURAL, START as PAINT } from './mural.js?v=11';
+import { dome as pavilion, draw, BODY, PATTERNS, FINISHES, FACETS, BOARD, AT, START } from './dome.js?v=11';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 const $ = id => document.getElementById(id), D = new URL('data/', import.meta.url).href, R = new URL('../renders/', import.meta.url).href, ask = new URLSearchParams(location.search);
@@ -164,9 +164,10 @@ function film(dt, near, reel) {
   const on = !roll.ready || leaving ? 0 : Math.min(1, roll.t / FADE, (roll.long - roll.t) / FADE); if (roll.t >= roll.long) roll = cue(reel, roll.i + 1); return Math.max(0, on); }
 // the finished film of this studio. If it cannot be fetched or shown, or the visitor asked for less movement, the drawn film above runs instead
 function played(dt, t, close, on) {
-  const f = t.film, U = t.U; if (close && !f.src) { f.onerror = () => { t.live = true; U.tape.value = 0; }; f.preload = 'auto'; f.src = `${D}studio-film${sfx}.mp4`; }
+  const f = t.film, U = t.U; t.age = (t.age || 0) + dt; t.wait = t.power ? (t.wait || 0) + dt : 0; if ((close || t.age > 2) && !f.src) {      // it loads from the start, and waits with the logo until enough is there to run without a stop
+     f.onerror = () => { t.live = true; U.tape.value = 0; }; f.preload = 'auto'; f.src = `${D}studio-film-2${sfx}.mp4`; }
   if (t.power && !t.was && f.currentTime) f.currentTime = 0; t.was = t.power;
-  if (on && f.paused && f.src && performance.now() > (t.tried || 0)) play(t); if (!on && !f.paused && (t.power || !filmState)) f.pause();
+  if (on && f.paused && f.src && (t.shown || (f.readyState > 3 && f.buffered.length && f.buffered.end(0) > 10) || t.wait > 6) && performance.now() > (t.tried || 0)) play(t); if (!on && !f.paused && (t.power || !filmState)) f.pause();
   if (!t.power) t.shown = false; else if (f.readyState > 2 && !f.paused && !f.seeking) t.shown = true;      // once it runs, a short wait keeps the last picture on the screen
   if (t.shown) { U.film.value = U.under.value = t.tape; U.crop.value.set(1, -1); U.cut.value = 1; U.tape.value = 1; } return t.shown ? 1 : 0; }
 const play = t => { t.tried = performance.now() + 700; t.film.play().catch(() => {}); };      // a phone may refuse at first: it is asked again, and with every touch
