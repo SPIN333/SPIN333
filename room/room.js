@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
-import * as look from './look.js?v=9'; import { houses } from './houses.js?v=9';
-import { mural, another, PALETTES, KINDS, WALL as MURAL, START as PAINT } from './mural.js?v=9';
-import { dome as pavilion, draw, BODY, PATTERNS, FINISHES, FACETS, BOARD, AT, START } from './dome.js?v=9';
+import * as look from './look.js?v=10'; import { houses } from './houses.js?v=10';
+import { mural, another, PALETTES, KINDS, WALL as MURAL, START as PAINT } from './mural.js?v=10';
+import { dome as pavilion, draw, BODY, PATTERNS, FINISHES, FACETS, BOARD, AT, START } from './dome.js?v=10';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 const $ = id => document.getElementById(id), D = new URL('data/', import.meta.url).href, R = new URL('../renders/', import.meta.url).href, ask = new URLSearchParams(location.search);
@@ -261,8 +261,13 @@ function step(dt) {
   if (held_?.c && held_.repeats && performance.now() - held_.at > 1200) halt();      // a held key repeats; silence means it was let go unseen
   const h = n => keys.has(n) ? 1 : 0, s = h('arrowleft') - h('arrowright'), w = h('w') + h('arrowup') - h('s') - h('arrowdown'), d = h('d') - h('a'); if (s) eye.yaw += s * dt * 1.3; if (w || d) { flight = null; if (state.place === 'home') state.place = 'free'; const v = 1.7 * dt, x = camera.position.x + (-Math.sin(eye.yaw) * w + Math.cos(eye.yaw) * d) * v, y = -camera.position.z + (Math.cos(eye.yaw) * w + Math.sin(eye.yaw) * d) * v, ok = !free(camera.position.x, -camera.position.z); if (ok ? x > .4 && x < 10.4 && y > .4 && y < 7.3 : free(x, y)) camera.position.set(x, mix(camera.position.y, 1.62, .1), -y); else if (free(x, -camera.position.z)) camera.position.x = x; else if (free(camera.position.x, y)) camera.position.z = -y; }
   const k = 1 - Math.exp(-dt * 2.4), m = calm || coarse ? 0 : state.place === 'service' ? .25 : state.place === 'computer' ? 0 : 1; if (!m && state.place === 'computer') state.drift = [0, 0]; state.drift[0] += (state.want[0] * .055 * m - state.drift[0]) * k; state.drift[1] += (state.want[1] * .03 * m - state.drift[1]) * k; camera.rotation.set(eye.pitch - state.drift[1], eye.yaw - state.drift[0], 0); camera.updateMatrixWorld(); }
-let ratio = 1, slow = 0, last = 0, frames = 0; function fit() { const w = innerWidth, h = innerHeight, r = Math.min(devicePixelRatio, small ? 2 : 2) * ratio; renderer.setPixelRatio(r); renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); post.size(Math.round(w * r), Math.round(h * r)); if (!$('show').hidden) place(); }
-function frame(t) { const dt = Math.min(.05, (t - last) / 1000 || .016); if (!ask.has('still') && last && ++frames > 40) { slow = mix(slow, t - last, .05); if (slow > 27 && ratio > .55) { ratio *= .85; slow = 16; frames = 0; fit(); } } last = t; if (!$('show').hidden || (!$('site').hidden && $('site').className === 'full')) return; renderer.info.reset(); look.G.time.value = t / 1000; reshape(dt);
+// a slow graphics card gets a smaller picture, once or twice. One long frame (another tab, day to evening) does not count, 30 pictures a second are fine, and if a smaller picture is not faster the full one comes back for good
+let ratio = 1, slow = 0, last = 0, frames = 0, tried = null, settled = false;
+function pace(gap) { if (gap > 150) { frames = 0; return; } if (!slow) slow = 16; slow = mix(slow, gap, .05); if (settled || ++frames < 100) return;
+  if (tried) { const t = tried; tried = null; frames = 0; if (slow > t.slow * .9) { ratio = t.ratio; settled = true; fit(); } else if (ratio < .7) settled = true; return; }
+  if (slow > 40) { tried = { slow, ratio }; ratio *= .8; frames = 0; fit(); } }
+function fit() { const w = innerWidth, h = innerHeight, r = Math.min(devicePixelRatio, small ? 2 : 2) * ratio; renderer.setPixelRatio(r); renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); post.size(Math.round(w * r), Math.round(h * r)); if (!$('show').hidden) place(); }
+function frame(t) { const dt = Math.min(.05, (t - last) / 1000 || .016); if (!ask.has('still') && last) pace(t - last); last = t; if (!$('show').hidden || (!$('site').hidden && $('site').className === 'full')) return; renderer.info.reset(); look.G.time.value = t / 1000; reshape(dt);
   if (dimmed) { const e = post.E.dim, d = dimmed; e.value = clamp(e.value + Math.sign(d.to - e.value) * dt * 4, 0, 1); if (e.value === d.to) { dimmed = null; d.r(); } } state.shown += (state.lift - state.shown) * Math.min(1, dt * 3); step(dt); slides(dt); television(dt); painting(dt); lift(dt); if (stale && !flight) { reflect(); retake = .35; } else if (retake > 0 && !flight && !busy && (retake -= dt) <= 0) portraits(); post.draw(scene, camera, focus(dt), (isNight ? eye.ev * .5 + 1.15 + sharp.dim : eye.ev + .08) + state.shown, isNight ? 0 : .055); }
 (async () => { try {
   await build(); wire(); const e = ask.get('go') ?? 'home'; fit(); if (e === 'home') { const v = viewOf('home'), [y, p] = angles(v.e, v.a); camera.position.copy(v.e); eye.yaw = y; eye.pitch = p; eye.ev = v.ev; camera.fov = fovFor(v.f); camera.updateProjectionMatrix(); } else if (SERVICES[e]) show(e, true); else go(e, { now: true }); addEventListener('resize', () => { fit(); if (!flight && PLACES[state.place]) { camera.fov = fovFor(viewOf(state.place).f); camera.updateProjectionMatrix(); } else if (state.place === 'computer') go('computer', { now: true }); else if (state.place === 'service') go('service', { keep: true, now: true }); });

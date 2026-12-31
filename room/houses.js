@@ -1,7 +1,7 @@
 // Two house models on the shelf under the pictures: a white villa and a pair of timber houses. The file holds the walls (light in one picture, day and evening),
 // then trees and people (light at each point), then the glass.
 import * as THREE from 'three';
-import { shader } from './look.js?v=9';
+import { shader } from './look.js?v=10';
 const HEADV = 'attribute vec3 tone; attribute float kind; varying vec3 vP, vN, vT; varying vec2 vA; varying float vK;';
 const SURFACE = `varying vec3 vT; varying vec2 vA; varying float vK;
 float hash( vec2 p ) { return fract( sin( dot( p, vec2( 127.1, 311.7 ) ) ) * 43758.5453 ); }
