@@ -33,9 +33,12 @@ const lin = h => new THREE.Color('#' + h);
 
 // one solid surface. skin = { map, detail, size, mean, tint, normal, rough, calm } is shared, so that a new choice changes every piece at once
 export function solid(kind, L, o) {
-  return shader({ side: THREE.DoubleSide, defines: { [kind]: 1, ...(o.board ? { SLIDE: 1, LIT: '0.92', LIT_NIGHT: '0.42' } : {}), ...(o.cloth ? { CLOTH: 1 } : {}), ...(o.soft ? { SOFT: 1 } : {}), ...(o.shade ? { SHADE: 1 } : {}) },
-    uniforms: { lightMap: L.map, lightRange: L.range, f0: u(o.f0 ?? new THREE.Vector3(.04, .04, .04)), plain: u(o.color ?? new THREE.Vector3(1, 1, 1)), rough: u(o.rough ?? .6), diffuse: u(o.diffuse ?? 1), ...(o.skin ?? {}), ...(o.map ? { map: o.map } : {}), ...(o.board ? { map2: o.board.map2, cut: o.board.cut, grip: o.board.grip, slid: o.board.slid, dim: o.board.dim } : {}) },
+  return shader({ side: THREE.DoubleSide, defines: { [kind]: 1, ...(o.board ? { SLIDE: 1, LIT: '0.92', LIT_NIGHT: '0.42' } : {}), ...(o.cloth ? { CLOTH: 1 } : {}), ...(o.soft ? { SOFT: 1 } : {}), ...(o.shade ? { SHADE: 1 } : {}), ...(o.behind ? { BEHIND: 1 } : {}) },
+    uniforms: { ...(o.behind ? { behind: u(o.behind) } : {}), lightMap: L.map, lightRange: L.range, f0: u(o.f0 ?? new THREE.Vector3(.04, .04, .04)), plain: u(o.color ?? new THREE.Vector3(1, 1, 1)), rough: u(o.rough ?? .6), diffuse: u(o.diffuse ?? 1), ...(o.skin ?? {}), ...(o.map ? { map: o.map } : {}), ...(o.board ? { map2: o.board.map2, cut: o.board.cut, grip: o.board.grip, slid: o.board.slid, dim: o.board.dim } : {}) },
     fragmentShader: `uniform sampler2D lightMap; uniform float lightRange, rough, diffuse; uniform vec3 f0, plain; varying vec2 vA, vB;
+    #ifdef BEHIND
+      uniform vec4 behind;
+    #endif
     #ifdef SKIN
       uniform sampler2D map, detail; uniform vec2 size; uniform vec3 tint; uniform vec4 mean, how;
     #elif defined( SHOWN ) || defined( PHOTO )
@@ -48,6 +51,9 @@ export function solid(kind, L, o) {
       varying float vS;
     #endif
     void main() {
+      #ifdef BEHIND
+        if ( vP.x < 2.0 && vP.y > behind.x && vP.y < behind.y && vP.z > behind.z && vP.z < behind.w ) discard;      // the slats behind the TV: their sides, seen edge-on, drew thin dark lines through the picture
+      #endif
       vec3 v = normalize( cameraPosition - vP ), n = normalize( vN ); if ( dot( n, v ) < 0.0 ) n = -n; vec3 m = n, col = plain; float ro = rough;
       vec3 light = pic4( texture2D( lightMap, vB ), lightRange );
       #ifdef SOFT
